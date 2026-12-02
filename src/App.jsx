@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, Route, Routes, useNavigate, useParams } from "react-router-dom";
+import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom";
 import L from "leaflet";
 
 function ArrowIcon({ diagonal = false }) {
@@ -302,7 +302,7 @@ function Conclusion({ tour, sidebarCollapsed, onSidebarToggle }) {
           <p>
             Looking back, this Cebu educational tour was more than just a
             requirement to check off, it gave me a clearer picture of the
-            standards, workflows, and problem-solving mindset expected in the
+            standards, workflows, and problem solving mindset expected in the
             IT industry. Returning to Davao and back to my coursework at Holy
             Cross of Davao College, I’m carrying these insights straight into
             my own development projects and future career goals. I’m grateful
@@ -548,10 +548,22 @@ function ErrorState({ message }) {
 }
 
 export default function App() {
+  const { pathname, hash } = useLocation();
   const [tour, setTour] = useState(null);
   const [error, setError] = useState("");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const toggleSidebar = () => setSidebarCollapsed((collapsed) => !collapsed);
+
+  useEffect(() => {
+    if (!tour) return;
+
+    const target = hash ? document.getElementById(hash.slice(1)) : null;
+    if (target) {
+      target.scrollIntoView();
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash, tour]);
 
   useEffect(() => {
     const controller = new AbortController();
