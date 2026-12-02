@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom";
 import L from "leaflet";
+import { tour } from "../server/data.js";
 
 function ArrowIcon({ diagonal = false }) {
   return (
@@ -539,24 +540,12 @@ function DayPage({ tour, sidebarCollapsed, onSidebarToggle }) {
   );
 }
 
-function LoadingState() {
-  return <main className="loading-state"><BrandMark /><p>Gathering the Vintro tour…</p></main>;
-}
-
-function ErrorState({ message }) {
-  return <main className="loading-state error-state"><BrandMark /><h1>We couldn't load this tour.</h1><p>{message}</p><p>Check that the Node.js API is running, then refresh.</p></main>;
-}
-
 export default function App() {
   const { pathname, hash } = useLocation();
-  const [tour, setTour] = useState(null);
-  const [error, setError] = useState("");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const toggleSidebar = () => setSidebarCollapsed((collapsed) => !collapsed);
 
   useEffect(() => {
-    if (!tour) return;
-
     const target = hash ? document.getElementById(hash.slice(1)) : null;
     if (target) {
       target.scrollIntoView();
@@ -564,23 +553,6 @@ export default function App() {
       window.scrollTo(0, 0);
     }
   }, [pathname, hash, tour]);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch("/api/itinerary", { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error(`Itinerary request failed (${response.status}).`);
-        return response.json();
-      })
-      .then(setTour)
-      .catch((fetchError) => {
-        if (fetchError.name !== "AbortError") setError(fetchError.message);
-      });
-    return () => controller.abort();
-  }, []);
-
-  if (error) return <ErrorState message={error} />;
-  if (!tour) return <LoadingState />;
 
   return (
     <Routes>

@@ -1,6 +1,6 @@
 # Vintro — Educational Tour Portfolio
 
-A three-day educational tour portfolio built with React, Vite, and a Node.js/Express API.
+A three-day educational tour portfolio built with React and Vite, with an optional Node.js/Express API.
 
 ## Run locally
 
@@ -9,7 +9,15 @@ npm install
 npm run dev
 ```
 
-Open the Vite URL shown in the terminal (usually `http://localhost:5173`). Vite proxies `/api` requests to the Node API on port `3001`.
+Open the Vite URL shown in the terminal (usually `http://localhost:5173`). The itinerary is bundled into the frontend from `server/data.js`, so it works without an API server.
+
+## Static hosting
+
+```sh
+npm run build
+```
+
+For Render Static Sites, use `npm install && npm run build` as the build command and `dist` as the publish directory. Add a rewrite from `/*` to `/index.html` so the client-side routes work when opened directly.
 
 ## Production
 
