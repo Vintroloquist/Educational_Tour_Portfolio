@@ -77,7 +77,7 @@ export const tour = {
           id: "mata-technologies",
           name: "Mata Technologies, Inc.",
           address: "General Maxillom Ave., Cebu City",
-          coordinates: { lat: 10.310201223865047, lon: 123.90531856830964 },
+          coordinates: { lat: 10.310074842754203, lon: 123.90493996908666 },
           description: "Mata Technologies creates immersive 360-degree virtual tours and digital experiences for places. The company says it has been a Google Street View Trusted Photographer since 2019 and also develops virtual-reality maps for Philippine destinations.",
           photos: ["/images/Mata_1.jpg", "/images/Mata_2.jpg", "/images/Mata_3.jpg", "/images/Mata_4.jpg"],
           category: "Company visit",
