@@ -87,12 +87,7 @@ function Sidebar({ tour, activeDay, currentPage, collapsed, onToggle }) {
         </NavLink>
       </nav>
 
-      <div className="sidebar-bottom">
-        <div className="sidebar-note-icon">✳</div>
-        <p>Go where the questions take you.</p>
-        <span>LEARN BY EXPLORING</span>
-      </div>
-      <div className="sidebar-footer">VINTRO PORTFOLIO <span>© 2025</span></div>
+      <div className="sidebar-footer">ARCAY PORTFOLIO <span>© 2025</span></div>
     </aside>
   );
 }
