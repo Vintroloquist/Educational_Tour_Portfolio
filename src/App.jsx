@@ -301,7 +301,7 @@ function Conclusion({ tour, sidebarCollapsed, onSidebarToggle }) {
           <span className="conclusion-mark" aria-hidden="true">“</span>
           <p>
             Looking back, this Cebu educational tour was more than just a
-            requirement to check off—it gave me a clearer picture of the
+            requirement to check off, it gave me a clearer picture of the
             standards, workflows, and problem-solving mindset expected in the
             IT industry. Returning to Davao and back to my coursework at Holy
             Cross of Davao College, I’m carrying these insights straight into
