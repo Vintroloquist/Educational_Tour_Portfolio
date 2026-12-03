@@ -389,9 +389,9 @@ function DayPage({ tour, sidebarCollapsed, onSidebarToggle }) {
 
       <CebuStopsMap days={[day]} currentDayNumber={day.number} />
 
-      <section className="visit-gallery" aria-label="Places we'll go">
+      <section className="visit-gallery" aria-label="Places we've visited">
         <div className="section-heading gallery-heading">
-          <div><Eyebrow>THE TOUR STOPS</Eyebrow><h2>Places we’ll go</h2></div>
+          <div><Eyebrow>THE TOUR STOPS</Eyebrow><h2>Places we've visited</h2></div>
           <span className="stop-count">{String(day.visits.length).padStart(2, "0")} STOPS</span>
         </div>
         <p className="gallery-note">Explore each stop and add your visit photos.</p>
