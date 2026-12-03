@@ -10,7 +10,7 @@ export const tour = {
       date: "November 25, 2026",
       slug: "technology",
       theme: "Technology & hospitality",
-      title: "Ideas, innovation & hospitality",
+      title: "Day 1: November 25, 2026",
       description:
         "Meet the people and teams behind Cebu's technology and hospitality sectors. Capture the places, ideas, and details that make each visit memorable.",
       image:
@@ -45,7 +45,7 @@ export const tour = {
           coordinates: { lat: 10.3248286909472, lon: 123.93674893807594 },
           description: "Bai Hotel is a contemporary hotel in Mandaue City serving both business and leisure travelers. Its accommodation, dining venues, and modern facilities offer a look at the hospitality services supporting Metro Cebu.",
           photos: ["/images/BaiHotel_1.jpg"],
-          category: "Hospitality",
+          category: "Our New Home in Cebu",
           photoSlots: 3,
         },
       ],
@@ -55,7 +55,7 @@ export const tour = {
       date: "November 26, 2026",
       slug: "technology-adventure",
       theme: "Technology & adventure",
-      title: "Tech in action, fun in motion",
+      title: "Day 2: November 26, 2026",
       description:
         "Explore local technology companies, then switch gears for a day of discovery and play. Save a few frames from each stop to tell the story of the day.",
       image:
