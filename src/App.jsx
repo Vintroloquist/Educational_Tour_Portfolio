@@ -51,7 +51,7 @@ function Sidebar({ tour, activeDay, currentPage, collapsed, onToggle }) {
         </button>
       </div>
 
-      <div className="sidebar-label">YOUR PORTFOLIO</div>
+      <div className="sidebar-label">MY PORTFOLIO</div>
       <Link to="/" className={`tour-card ${activeDay || currentPage ? "" : "tour-card-active"}`}>
         <span className="tour-card-kicker">LEARNING JOURNEY</span>
         <span className="tour-card-title">{tour.title}</span>
@@ -87,7 +87,7 @@ function Sidebar({ tour, activeDay, currentPage, collapsed, onToggle }) {
         </NavLink>
       </nav>
 
-      <div className="sidebar-footer">ARCAY PORTFOLIO <span>© 2025</span></div>
+      <div className="sidebar-footer">ARCAY PORTFOLIO <span>© {new Date().getFullYear()}</span></div>
     </aside>
   );
 }
