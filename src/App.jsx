@@ -92,7 +92,7 @@ function Sidebar({ tour, activeDay, currentPage, collapsed, onToggle }) {
   );
 }
 
-function Topbar({ currentDay, currentPage }) {
+function Topbar({ currentDay, currentPage, isDark, onToggleTheme }) {
   return (
     <header className="topbar">
       <div className="breadcrumb">
@@ -100,11 +100,30 @@ function Topbar({ currentDay, currentPage }) {
         <span>/</span>
         <span>{currentDay ? `Day ${currentDay.number}` : currentPage ?? "Overview"}</span>
       </div>
+      <button
+        type="button"
+        className="theme-toggle"
+        aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+        aria-pressed={isDark}
+        title={isDark ? "Light mode" : "Dark mode"}
+        onClick={onToggleTheme}
+      >
+        {isDark ? (
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" />
+          </svg>
+        ) : (
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z" />
+          </svg>
+        )}
+      </button>
     </header>
   );
 }
 
-function PageFrame({ tour, currentDay, currentPage, children, sidebarCollapsed, onSidebarToggle }) {
+function PageFrame({ tour, currentDay, currentPage, children, sidebarCollapsed, onSidebarToggle, isDark, onToggleTheme }) {
   return (
     <div className={`app-shell${sidebarCollapsed ? " sidebar-collapsed" : ""}`}>
       <Sidebar
@@ -115,7 +134,12 @@ function PageFrame({ tour, currentDay, currentPage, children, sidebarCollapsed, 
         onToggle={onSidebarToggle}
       />
       <main className="main-panel">
-        <Topbar currentDay={currentDay} currentPage={currentPage} />
+        <Topbar
+          currentDay={currentDay}
+          currentPage={currentPage}
+          isDark={isDark}
+          onToggleTheme={onToggleTheme}
+        />
         <div className="page-content">{children}</div>
       </main>
     </div>
@@ -126,9 +150,15 @@ function Eyebrow({ children }) {
   return <div className="eyebrow"><span />{children}</div>;
 }
 
-function Overview({ tour, sidebarCollapsed, onSidebarToggle }) {
+function Overview({ tour, sidebarCollapsed, onSidebarToggle, isDark, onToggleTheme }) {
   return (
-    <PageFrame tour={tour} sidebarCollapsed={sidebarCollapsed} onSidebarToggle={onSidebarToggle}>
+    <PageFrame
+      tour={tour}
+      sidebarCollapsed={sidebarCollapsed}
+      onSidebarToggle={onSidebarToggle}
+      isDark={isDark}
+      onToggleTheme={onToggleTheme}
+    >
       <section className="overview-intro">
         <div>
           <Eyebrow>THE FIELD JOURNAL <span className="eyebrow-separator">/</span> NOVEMBER EDITION</Eyebrow>
@@ -282,13 +312,15 @@ function CebuStopsMap({ days, currentDayNumber }) {
   );
 }
 
-function Conclusion({ tour, sidebarCollapsed, onSidebarToggle }) {
+function Conclusion({ tour, sidebarCollapsed, onSidebarToggle, isDark, onToggleTheme }) {
   return (
     <PageFrame
       tour={tour}
       currentPage="Conclusion"
       sidebarCollapsed={sidebarCollapsed}
       onSidebarToggle={onSidebarToggle}
+      isDark={isDark}
+      onToggleTheme={onToggleTheme}
     >
       <section className="conclusion-page">
         <Eyebrow>THE FIELD JOURNAL <span className="eyebrow-separator">/</span> FINAL REFLECTION</Eyebrow>
@@ -322,7 +354,7 @@ function Conclusion({ tour, sidebarCollapsed, onSidebarToggle }) {
   );
 }
 
-function DayPage({ tour, sidebarCollapsed, onSidebarToggle }) {
+function DayPage({ tour, sidebarCollapsed, onSidebarToggle, isDark, onToggleTheme }) {
   const { dayNumber } = useParams();
   const day = tour.days.find((item) => item.number === Number(dayNumber));
   const [zoomedPhoto, setZoomedPhoto] = useState(null);
@@ -359,7 +391,13 @@ function DayPage({ tour, sidebarCollapsed, onSidebarToggle }) {
 
   if (!day) {
     return (
-      <PageFrame tour={tour}>
+      <PageFrame
+        tour={tour}
+        sidebarCollapsed={sidebarCollapsed}
+        onSidebarToggle={onSidebarToggle}
+        isDark={isDark}
+        onToggleTheme={onToggleTheme}
+      >
         <section className="not-found">
           <Eyebrow>WRONG TURN?</Eyebrow>
           <h1>This day isn't on our map.</h1>
@@ -378,6 +416,8 @@ function DayPage({ tour, sidebarCollapsed, onSidebarToggle }) {
       currentDay={day}
       sidebarCollapsed={sidebarCollapsed}
       onSidebarToggle={onSidebarToggle}
+      isDark={isDark}
+      onToggleTheme={onToggleTheme}
     >
       <section className="day-heading">
         <Eyebrow>DAY {String(day.number).padStart(2, "0")} <span className="eyebrow-separator">/</span> {day.theme.toUpperCase()}</Eyebrow>
@@ -538,7 +578,24 @@ function DayPage({ tour, sidebarCollapsed, onSidebarToggle }) {
 export default function App() {
   const { pathname, hash } = useLocation();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [isDark, setIsDark] = useState(() => {
+    const savedTheme = window.localStorage.getItem("educ-tour-theme");
+    if (savedTheme) return savedTheme === "dark";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  });
   const toggleSidebar = () => setSidebarCollapsed((collapsed) => !collapsed);
+  const toggleTheme = () => setIsDark((dark) => !dark);
+
+  useEffect(() => {
+    const theme = isDark ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    window.localStorage.setItem("educ-tour-theme", theme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      "content",
+      isDark ? "#111c24" : "#f5fbff",
+    );
+  }, [isDark]);
 
   useEffect(() => {
     const target = hash ? document.getElementById(hash.slice(1)) : null;
@@ -551,10 +608,10 @@ export default function App() {
 
   return (
     <Routes>
-      <Route path="/" element={<Overview tour={tour} sidebarCollapsed={sidebarCollapsed} onSidebarToggle={toggleSidebar} />} />
-      <Route path="/day/:dayNumber" element={<DayPage tour={tour} sidebarCollapsed={sidebarCollapsed} onSidebarToggle={toggleSidebar} />} />
-      <Route path="/conclusion" element={<Conclusion tour={tour} sidebarCollapsed={sidebarCollapsed} onSidebarToggle={toggleSidebar} />} />
-      <Route path="*" element={<Overview tour={tour} sidebarCollapsed={sidebarCollapsed} onSidebarToggle={toggleSidebar} />} />
+      <Route path="/" element={<Overview tour={tour} sidebarCollapsed={sidebarCollapsed} onSidebarToggle={toggleSidebar} isDark={isDark} onToggleTheme={toggleTheme} />} />
+      <Route path="/day/:dayNumber" element={<DayPage tour={tour} sidebarCollapsed={sidebarCollapsed} onSidebarToggle={toggleSidebar} isDark={isDark} onToggleTheme={toggleTheme} />} />
+      <Route path="/conclusion" element={<Conclusion tour={tour} sidebarCollapsed={sidebarCollapsed} onSidebarToggle={toggleSidebar} isDark={isDark} onToggleTheme={toggleTheme} />} />
+      <Route path="*" element={<Overview tour={tour} sidebarCollapsed={sidebarCollapsed} onSidebarToggle={toggleSidebar} isDark={isDark} onToggleTheme={toggleTheme} />} />
     </Routes>
   );
 }

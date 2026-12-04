@@ -29,6 +29,15 @@ export const tour = {
           photoSlots: 3,
         },
         {
+          id: "somac-korean-buffet",
+          name: "Somac Korean Buffet at SM Seaside",
+          address: "SM Seaside City Cebu, Cebu City",
+          coordinates: { lat: 10.281847, lon: 123.881578 },
+          description: "A Korean buffet stop at SM Seaside City Cebu.",
+          photos: [],
+          category: "Dining stop",
+        },
+        {
           id: "cubeworks",
           name: "CubeWorks Technologies Consulting and Solutions, Inc.",
           address: "Jasmin Street, Cebu City",
