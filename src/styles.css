@@ -357,9 +357,6 @@ img { display: block; max-width: 100%; }
   border-color: var(--line);
   background: #1b2c35;
 }
-:root[data-theme="dark"] .cebu-map .leaflet-tile-pane {
-  filter: brightness(.72) saturate(.75) hue-rotate(175deg);
-}
 :root[data-theme="dark"] .leaflet-control-layers,
 :root[data-theme="dark"] .leaflet-control-zoom a,
 :root[data-theme="dark"] .leaflet-bar {
