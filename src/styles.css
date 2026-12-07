@@ -275,6 +275,20 @@ img { display: block; max-width: 100%; }
 .conclusion-mark { position: absolute; top: 3px; left: 22px; color: #a7d8f0; font: 700 76px/1 "Manrope", sans-serif; }
 .conclusion-card p { position: relative; margin: 0; color: #496779; font: 400 clamp(17px, 2vw, 20px)/1.9 "DM Sans", sans-serif; }
 .conclusion-credit { display: block; margin-top: 24px; color: #7e9aaa; font-size: 12px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; }
+.certificate-section { margin-top: 34px; }
+.certificate-heading h2 { margin: 14px 0 18px; color: var(--ink); font: 700 28px/1.2 "Manrope", sans-serif; letter-spacing: -.5px; }
+.certificate-placeholder {
+  display: grid; min-height: 310px; align-content: center; justify-items: center; gap: 10px;
+  border: 1px dashed #bbd9e8; border-radius: 12px;
+  background: linear-gradient(145deg, #f1f9fd, #e6f4fb); color: #6995ac;
+  text-align: center;
+}
+.certificate-placeholder svg {
+  width: 64px; height: 64px; margin-bottom: 4px;
+  fill: none; stroke: #77abc5; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5;
+}
+.certificate-placeholder > span { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; }
+.certificate-placeholder small { color: #88a6b6; font-size: 13px; }
 .conclusion-pagination { margin-top: 34px; }
 .not-found { padding: 100px 0; }
 .not-found h1 { font-size: 40px; }
@@ -340,6 +354,11 @@ img { display: block; max-width: 100%; }
 :root[data-theme="dark"] .conclusion-card {
   border-color: var(--line);
   background: linear-gradient(145deg, #17252d, #1b303b);
+}
+:root[data-theme="dark"] .certificate-placeholder {
+  border-color: #4d7182;
+  background: linear-gradient(145deg, #17252d, #1b303b);
+  color: #8fb7cc;
 }
 :root[data-theme="dark"] .conclusion-card p,
 :root[data-theme="dark"] .visit-company-link,
@@ -454,6 +473,9 @@ img { display: block; max-width: 100%; }
   .conclusion-mark { top: 6px; left: 14px; font-size: 60px; }
   .conclusion-card p { font-size: 16px; line-height: 1.8; }
   .conclusion-credit { font-size: 10px; line-height: 1.6; }
+  .certificate-section { margin-top: 24px; }
+  .certificate-heading h2 { font-size: 24px; }
+  .certificate-placeholder { min-height: 220px; }
   .pagination-link strong { max-width: 155px; font-size: 11px; }
   .not-found h1 { font-size: 33px; }
 }
