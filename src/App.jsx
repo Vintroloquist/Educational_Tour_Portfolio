@@ -344,15 +344,12 @@ function Conclusion({ tour, sidebarCollapsed, onSidebarToggle, isDark, onToggleT
             <Eyebrow>EDUCATIONAL TOUR <span className="eyebrow-separator">/</span> ACHIEVEMENT</Eyebrow>
             <h2 id="certificate-heading">My certificate</h2>
           </div>
-          <div className="certificate-placeholder" role="img" aria-label="Certificate picture placeholder">
-            <svg viewBox="0 0 48 48" aria-hidden="true">
-              <rect x="7" y="5" width="34" height="38" rx="3" />
-              <path d="M15 14h18M15 20h18M15 26h12M15 34h8" />
-              <circle cx="34" cy="35" r="7" />
-              <path d="m30.5 35 2.5 2.5 4.5-5" />
-            </svg>
-            <span>CERTIFICATE PLACEHOLDER</span>
-            <small>Add your certificate picture here</small>
+          <div className="certificate-frame">
+            <img
+              src="/images/Certificate.jfif"
+              alt="Educational tour certificate"
+              loading="lazy"
+            />
           </div>
         </section>
         <nav className="day-pagination conclusion-pagination" aria-label="Conclusion navigation">
